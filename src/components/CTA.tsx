@@ -20,16 +20,16 @@ export default function CTA() {
 
           <div className="relative">
             <h2 className="mx-auto max-w-2xl text-3xl font-extrabold leading-tight tracking-tight text-white sm:text-4xl lg:text-5xl">
-              Ready to Take Your Business Online?
+              Ready to Upgrade Your Business Technology?
             </h2>
             <p className="mx-auto mt-5 max-w-xl text-lg leading-relaxed text-ink-300">
-              Let's build a website that makes your business look professional, credible and
-              ready for growth.
+              Let's put the right IT, AI and communication solutions to work, so your business is
+              more efficient, more secure and ready for growth.
             </p>
 
             <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
               <a href="mailto:contact@gdsolutions.in" className="btn-primary">
-                Start My Website
+                Get a Free Consultation
                 <ArrowRight className="h-4 w-4" />
               </a>
               <a

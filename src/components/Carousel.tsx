@@ -1,5 +1,5 @@
 import { useEffect, useState, useCallback } from 'react';
-import { Brain, Code, Server, Cctv, Headset, ArrowLeft, ArrowRight } from 'lucide-react';
+import { Brain, Code, Server, Cctv, Headset, LifeBuoy, ArrowLeft, ArrowRight } from 'lucide-react';
 
 type Slide = {
   image: string;
@@ -13,25 +13,33 @@ type Slide = {
 
 const SLIDES: Slide[] = [
   {
+    image: 'https://images.pexels.com/photos/37730212/pexels-photo-37730212.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+    alt: 'Server racks in a data center',
+    title: 'IT Infrastructure',
+    caption: 'Network cabling, racks and infrastructure built for reliability.',
+    icon: Server,
+  },
+  {
+    image: '/hero/it-services.webp',
+    alt: 'Colleagues working at computers in a modern office',
+    title: 'IT Services',
+    caption: 'IT support and annual maintenance to keep your systems running smoothly.',
+    icon: LifeBuoy,
+  },
+  {
     image: 'https://images.pexels.com/photos/17483870/pexels-photo-17483870.png?auto=compress&cs=tinysrgb&h=650&w=940',
     alt: 'Abstract digital neural network visualization',
-    title: 'AI Solutions',
-    caption: 'Intelligent automation and data-driven insights for your business.',
+    title: 'AI Automation',
+    caption: 'Intelligent automation and voice bots for your business.',
     icon: Brain,
   },
   {
-    image: 'https://images.pexels.com/photos/256502/pexels-photo-256502.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
-    alt: 'Colorful code on a computer screen',
-    title: 'Web Development',
-    caption: 'Modern, responsive websites built with clean, scalable code.',
-    icon: Code,
-  },
-  {
-    image: 'https://images.pexels.com/photos/37730212/pexels-photo-37730212.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
-    alt: 'Server racks in a data center',
-    title: 'IT Services',
-    caption: 'Reliable infrastructure, networking and cloud solutions.',
-    icon: Server,
+    // Boardroom photo from your hero set (/public/hero). Swap for your own photo any time.
+    image: '/hero/av-conference.webp',
+    alt: 'Conference table with microphones and touchscreen displays',
+    title: 'Connect. Communicate. Collaborate',
+    caption: 'Professional Audio-Video & Unified Communication Solutions',
+    icon: Headset,
   },
   {
     image: 'https://images.pexels.com/photos/96612/pexels-photo-96612.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
@@ -41,13 +49,11 @@ const SLIDES: Slide[] = [
     icon: Cctv,
   },
   {
-    // Replace with a real photo any time, e.g. '/services/boardroom.jpg' (place the file in /public/services).
-    image: '/services/boardroom.jpg',
-    alt: 'Modern boardroom with a video-conferencing display, camera bar, speakerphone and laptops on the table',
-    title: 'Connect. Communicate. Collaborate',
-    caption: 'Professional Audio-Video & Unified Communication Solutions',
-    icon: Headset,
-    position: 'object-right',
+    image: 'https://images.pexels.com/photos/256502/pexels-photo-256502.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+    alt: 'Colorful code on a computer screen',
+    title: 'Website Design & SEO',
+    caption: 'Responsive websites and SEO that help customers find you.',
+    icon: Code,
   },
 ];
 

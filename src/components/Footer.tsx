@@ -3,12 +3,13 @@ import { Mail, Phone, MessageCircle, MapPin, Instagram, Facebook, Linkedin, Arro
 
 const NAV_LINKS = ['Home', 'Services', 'Portfolio', 'About', 'Contact'];
 const SERVICE_LINKS = [
-  'Website Design and Development',
-  'Hosting & Business Email',
-  'AI Automation & Voice Bots',
-  'CCTV Installation & AMC',
   'IT Infrastructure Projects',
   'IT Support and AMC',
+  'AI Automation & Voice Bots',
+  'Audio-Video & Unified Communication',
+  'CCTV Installation & AMC',
+  'Hosting & Business Email',
+  'Website Design and Development',
   'SEO and Digital Marketing',
 ];
 

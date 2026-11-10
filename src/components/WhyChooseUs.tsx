@@ -1,18 +1,18 @@
 import { useEffect, useRef, useState } from 'react';
-import { ShieldCheck, Monitor, Smartphone, Zap, Target, Headphones, Bot, Mic, ArrowRight } from 'lucide-react';
+import { ShieldCheck, Monitor, Server, Zap, Target, Headphones, Bot, Mic, ArrowRight } from 'lucide-react';
 
 const FEATURES = [
   {
     num: '01',
     icon: ShieldCheck,
     title: 'Transparent',
-    desc: 'Clear communication and no surprises from kickoff to launch.',
+    desc: 'Clear communication and no surprises from kickoff to delivery.',
   },
   {
     num: '02',
-    icon: Monitor,
-    title: 'Modern Design',
-    desc: 'Clean, modern interfaces designed to make your business look credible.',
+    icon: Server,
+    title: 'Reliable Infrastructure',
+    desc: 'Well-planned networks, cabling and hardware built to keep running without surprises.',
   },
   {
     num: '03',
@@ -28,27 +28,27 @@ const FEATURES = [
   },
   {
     num: '05',
-    icon: Smartphone,
-    title: 'Mobile First',
-    desc: 'Every website is designed to work beautifully across phones, tablets and desktops.',
+    icon: Monitor,
+    title: 'Modern Design',
+    desc: 'Clean, modern interfaces and set-ups designed to make your business look credible.',
   },
   {
     num: '06',
     icon: Zap,
     title: 'Fast & Optimized',
-    desc: 'Performance-focused websites with clean implementation.',
+    desc: 'Performance-focused solutions with clean, careful implementation.',
   },
   {
     num: '07',
     icon: Target,
     title: 'Business Focused',
-    desc: 'Every page is designed around your business goals and customer journey.',
+    desc: 'Every solution is designed around your business goals and day-to-day operations.',
   },
   {
     num: '08',
     icon: Headphones,
     title: 'Ongoing Support',
-    desc: 'We help businesses maintain and improve their digital presence.',
+    desc: 'We help businesses maintain, secure and improve their technology.',
   },
 ];
 
@@ -110,8 +110,8 @@ export default function WhyChooseUs() {
           </h2>
 
           <p className="mt-5 text-lg leading-relaxed text-ink-500">
-            We combine design, technology and business understanding to deliver websites that
-            actually work for your business.
+            We combine technology expertise and business understanding to deliver IT, AI and
+            communication solutions that actually work for your business.
           </p>
         </div>
 

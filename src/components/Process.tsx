@@ -2,11 +2,11 @@ import { Search, PenTool, Palette, Code, Rocket, LifeBuoy, Cpu, Database, Globe,
 
 const STEPS = [
   { num: '01', icon: Search, title: 'Discover', desc: 'Understand your business, audience and goals.' },
-  { num: '02', icon: PenTool, title: 'Plan', desc: 'Create the sitemap, content structure and visual direction.' },
-  { num: '03', icon: Palette, title: 'Design', desc: 'Develop the visual interface and user experience.' },
-  { num: '04', icon: Code, title: 'Build', desc: 'Develop the responsive website.' },
-  { num: '05', icon: Rocket, title: 'Launch', desc: 'Test, optimize and publish.' },
-  { num: '06', icon: LifeBuoy, title: 'Support', desc: 'Continue improving your digital presence.' },
+  { num: '02', icon: PenTool, title: 'Plan', desc: 'Map out the scope, architecture and timeline.' },
+  { num: '03', icon: Palette, title: 'Design', desc: 'Design the solution, layout and user experience.' },
+  { num: '04', icon: Code, title: 'Build', desc: 'Build, install and configure the solution.' },
+  { num: '05', icon: Rocket, title: 'Launch', desc: 'Test, optimize and go live.' },
+  { num: '06', icon: LifeBuoy, title: 'Support', desc: 'Provide ongoing maintenance and improvements.' },
 ];
 
 export default function Process() {
@@ -18,7 +18,7 @@ export default function Process() {
             Our Process
           </p>
           <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-ink-900 sm:text-4xl lg:text-5xl">
-            How We Bring Your Website to Life
+            How We Deliver Every Project
           </h2>
           <p className="mt-4 text-lg text-ink-500">
             A clear, step-by-step process that keeps you informed at every stage.

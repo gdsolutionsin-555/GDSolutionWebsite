@@ -1,10 +1,11 @@
 import { ArrowRight, Check } from 'lucide-react';
 
 const POINTS = [
-  'Website development',
-  'AI Automation and Voice Bots',
   'IT Infrastructure Projects',
-  'IT Support and CCTV installation',
+  'IT Support, AMC and CCTV installation',
+  'AI Automation and Voice Bots',
+  'Audio-Video Solutions',
+  'Website Design and SEO',
 ];
 
 export default function About() {
@@ -16,8 +17,8 @@ export default function About() {
           <div className="reveal relative">
             <div className="relative overflow-hidden rounded-3xl shadow-2xl shadow-ink-900/10">
               <img
-                src="https://images.pexels.com/photos/6804068/pexels-photo-6804068.jpeg?auto=compress&cs=tinysrgb&h=650&w=940"
-                alt="GD Solutions team working on web development"
+                src="/hero/infra-engineer.webp"
+                alt="Engineer installing networking equipment in a server rack"
                 loading="lazy"
                 className="h-full w-full object-cover"
               />
@@ -31,13 +32,14 @@ export default function About() {
               About GD Solutions
             </p>
             <h2 className="mt-3 text-3xl font-extrabold leading-tight tracking-tight text-ink-900 sm:text-4xl lg:text-5xl">
-              Technology That Makes Your Business Look Bigger.
+              Technology That Keeps Your Business Running and Growing.
             </h2>
             <p className="mt-5 text-lg leading-relaxed text-ink-500">
-              GD Solutions helps businesses establish a professional digital presence through
-              website development, AI automation and voice bots, IT infrastructure projects, IT
-              support and CCTV installation. Our focus is simple — deliver technology that looks
-              impressive, works smoothly and helps businesses run more efficiently.
+              GD Solutions helps businesses run on reliable, modern technology through IT
+              infrastructure projects, IT support and CCTV installation, AI automation and voice
+              bots, audio-video solutions, website design and SEO. Our focus is simple — deliver
+              technology that works smoothly, keeps your business secure and helps it run more
+              efficiently.
             </p>
 
             <ul className="mt-7 grid gap-3 sm:grid-cols-2">

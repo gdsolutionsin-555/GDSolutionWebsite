@@ -3,8 +3,16 @@ import { Plus, Minus } from 'lucide-react';
 
 const FAQS = [
   {
-    q: 'What is included in your starter website?',
-    a: 'It includes a professional website, mobile responsive design, SSL certificate, contact form, basic SEO setup, WhatsApp integration and ongoing maintenance support.',
+    q: 'Which services does GD Solutions offer?',
+    a: 'We provide IT infrastructure projects, IT support and AMC, AI automation and voice bots, audio-video and unified communication solutions, CCTV installation, hosting and business email, website design and SEO.',
+  },
+  {
+    q: 'What IT infrastructure services do you provide?',
+    a: 'We handle LAN and structured cabling, fibre-optic cabling, network racks and infrastructure, and professional installation, testing and maintenance, with IT support and Annual Maintenance Contracts (AMC) to keep everything running.',
+  },
+  {
+    q: 'Do you provide CCTV installation and ongoing maintenance?',
+    a: 'Yes. We install professional CCTV and IP camera systems with smart monitoring and access control options, backed by annual maintenance support.',
   },
   {
     q: 'Can you automate repetitive tasks in my business with AI?',
@@ -19,12 +27,20 @@ const FAQS = [
     a: 'By automating routine, repetitive work, your team can focus on higher-value tasks instead of manual data entry or follow-ups, which typically reduces the staff hours and errors tied to those processes.',
   },
   {
-    q: 'Will my website work on mobile?',
-    a: 'Absolutely. Every website we build is mobile-first and fully responsive, meaning it looks and works great on phones, tablets and desktops.',
+    q: 'What audio-video and communication solutions do you offer?',
+    a: 'We supply and set up reliable conferencing systems, IP telephony and professional headsets, including wired, wireless, USB, Bluetooth and call-centre headsets and noise-cancelling audio devices, for offices, contact centres and remote teams.',
+  },
+  {
+    q: 'What is included in your starter website?',
+    a: 'It includes a professional website, mobile responsive design, SSL certificate, contact form, basic SEO setup, WhatsApp integration and ongoing maintenance support.',
   },
   {
     q: 'How long does it take to build a website?',
     a: 'A typical starter website can be built and launched within 5 to 10 business days, depending on how quickly content and approvals are provided. More complex projects may take longer.',
+  },
+  {
+    q: 'Will my website work on mobile?',
+    a: 'Absolutely. Every website we build is mobile-first and fully responsive, meaning it looks and works great on phones, tablets and desktops.',
   },
   {
     q: 'Can I request custom features?',
@@ -58,7 +74,7 @@ export default function FAQ() {
             Frequently Asked Questions
           </h2>
           <p className="mt-4 text-lg text-ink-500">
-            Everything you need to know about getting your website built with GD Solutions.
+            Answers to common questions about our IT, AI, audio-video and web services.
           </p>
         </div>
 

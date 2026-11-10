@@ -10,13 +10,14 @@ interface Msg {
 const GREETING: Msg = {
   role: 'assistant',
   content:
-    "Hi, I'm Lucky, GD Solutions' AI assistant. 👋 I can help with websites, AI automation & voice bots, CCTV and IT infrastructure.\n\nYou can chat with me in English, हिंदी or বাংলা.",
+    "Hi, I'm Lucky, GD Solutions' AI assistant. 👋 I can help with IT infrastructure and services, AI automation & voice bots, audio-video solutions, CCTV, and website design & SEO.\n\nYou can chat with me in English, हिंदी or বাংলা.",
 };
 
 const QUICK_REPLIES = [
-  'I need a website',
+  'IT infrastructure & support',
   'AI voice bot / automation',
-  'CCTV & IT infrastructure',
+  'Audio-video solutions',
+  'Website & SEO',
   'Talk to your team',
 ];
 

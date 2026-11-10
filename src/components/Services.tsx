@@ -23,6 +23,8 @@ interface Service {
   featured?: boolean;
   isNew?: boolean;
   wide?: boolean;
+  /** Large picture panel next to the text (used by the wide communication card). */
+  showcase?: boolean;
   subtitle?: string;
   tags?: string[];
   /** Optional bold-label bullet list shown instead of the plain description. */
@@ -32,18 +34,24 @@ interface Service {
 const SERVICES: Service[] = [
   {
     num: '01',
-    art: 'web',
-    icon: Code,
-    title: 'Website Design and Development',
-    desc: 'Modern, responsive and conversion-focused websites for businesses of every size.',
+    art: 'infra',
+    icon: Server,
+    title: 'IT Infrastructure Projects',
+    desc: 'LAN & structured cabling, fibre-optic cabling, network racks and professional installation, testing and maintenance.',
     featured: true,
+    points: [
+      { label: 'LAN & Structured Cabling', text: 'Reliable network cabling for seamless connectivity.' },
+      { label: 'Fibre-Optic Cabling', text: 'High-speed fibre connectivity for business networks.' },
+      { label: 'Network Racks & Infrastructure', text: 'Organised racks and reliable networking components.' },
+      { label: 'Installation, Testing & Maintenance', text: 'Professional installation and dependable network support.' },
+    ],
   },
   {
     num: '02',
-    art: 'hosting',
-    icon: Mail,
-    title: 'Hosting and Business Email setup and Maintenance',
-    desc: 'Reliable hosting plus professional business email, set up and maintained for you.',
+    art: 'support',
+    icon: LifeBuoy,
+    title: 'IT Support and AMC',
+    desc: 'IT services that keep your systems running smoothly, with ongoing support and annual maintenance contracts.',
   },
   {
     num: '03',
@@ -54,48 +62,40 @@ const SERVICES: Service[] = [
   },
   {
     num: '04',
+    art: 'comms',
+    icon: Headset,
+    title: 'Connect. Communicate. Collaborate',
+    subtitle: 'Professional Audio-Video & Unified Communication Solutions',
+    desc: 'Reliable conferencing systems and IP telephony for modern workplaces, plus wired, wireless, USB, Bluetooth and noise-cancelling headsets for offices, contact centres and remote teams.',
+    tags: ['Conferencing', 'IP Telephony', 'Professional Headsets'],
+  },
+  {
+    num: '05',
     art: 'cctv',
     icon: Camera,
     title: 'CCTV installation and AMC support',
     desc: 'Professional CCTV setup with annual maintenance support to keep your premises secure.',
   },
   {
-    num: '05',
-    art: 'infra',
-    icon: Server,
-    title: 'IT Infrastructure Projects',
-    desc: 'LAN & structured cabling, fibre-optic cabling, network racks and professional installation, testing and maintenance.',
-    points: [
-      { label: 'LAN & Structured Cabling', text: 'Reliable network cabling for seamless connectivity.' },
-      { label: 'Fibre-Optic Cabling', text: 'High-speed fibre connectivity for business networks.' },
-      { label: 'Network Racks & Infrastructure', text: 'Organised racks and reliable networking components.' },
-      { label: 'Installation, Testing & Maintenance', text: 'Professional installation and dependable network support.' },
-    ],
-  },
-  {
     num: '06',
-    art: 'support',
-    icon: LifeBuoy,
-    title: 'IT Support and AMC',
-    desc: 'Ongoing IT support and annual maintenance contracts to keep your systems running smoothly.',
+    art: 'hosting',
+    icon: Mail,
+    title: 'Hosting and Business Email setup and Maintenance',
+    desc: 'Reliable hosting plus professional business email, set up and maintained for you.',
   },
   {
     num: '07',
+    art: 'web',
+    icon: Code,
+    title: 'Website Design and Development',
+    desc: 'Modern, responsive and conversion-focused websites for businesses of every size.',
+  },
+  {
+    num: '08',
     art: 'seo',
     icon: Search,
     title: 'SEO and Digital Marketing',
     desc: 'Strategies designed to improve visibility, traffic and online presence.',
-  },
-  {
-    num: '08',
-    art: 'comms',
-    icon: Headset,
-    isNew: true,
-    wide: true,
-    title: 'Connect. Communicate. Collaborate',
-    subtitle: 'Professional Audio-Video & Unified Communication Solutions',
-    desc: 'Reliable conferencing systems and IP telephony for modern workplaces, plus wired, wireless, USB, Bluetooth and noise-cancelling headsets for offices, contact centres and remote teams.',
-    tags: ['Conferencing', 'IP Telephony', 'Professional Headsets', 'Call-Centre Headsets'],
   },
 ];
 
@@ -222,13 +222,13 @@ export default function Services() {
           </p>
 
           <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-ink-900 sm:text-4xl lg:text-5xl lg:leading-[1.08]">
-            Everything You Need to Build{' '}
-            <span className="text-brand-600">Your Digital Presence</span>
+            Technology Solutions to Build, Automate &amp;{' '}
+            <span className="text-brand-600">Secure Your Business</span>
           </h2>
 
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-ink-500">
-            From websites to branding, we cover the full spectrum of digital services your
-            business needs to succeed online.
+            From IT infrastructure and IT services to AI automation, audio-video solutions,
+            website design and SEO, we cover the technology your business needs to grow.
           </p>
         </div>
 
@@ -268,6 +268,7 @@ export default function Services() {
                 />
 
                 {/* Background picture: photo if provided, otherwise line-art illustration */}
+                {!service.showcase && (
                 <div
                   className={`pointer-events-none absolute inset-y-0 right-0 text-brand-600 transition-all duration-700 ease-out group-hover:scale-105 group-hover:opacity-100 ${
                     service.wide ? 'w-[62%] opacity-60' : 'w-[78%] opacity-50'
@@ -296,6 +297,7 @@ export default function Services() {
                     })()
                   )}
                 </div>
+                )}
 
                 {/* Animated top accent */}
                 <div className="absolute inset-x-0 top-0 h-0.5 origin-left scale-x-0 bg-brand-600 transition-transform duration-500 ease-out group-hover:scale-x-100" />
@@ -303,6 +305,8 @@ export default function Services() {
                 {/* Decorative corner */}
                 <div className="pointer-events-none absolute -right-12 -top-12 h-36 w-36 rounded-full bg-brand-50 opacity-0 transition-all duration-500 ease-out group-hover:scale-125 group-hover:opacity-100" />
 
+                <div className={service.showcase ? 'relative grid items-center gap-8 lg:grid-cols-2' : 'contents'}>
+                <div className={service.showcase ? 'relative flex h-full flex-col' : 'contents'}>
                 <div className="relative flex items-start justify-between">
                   <div className="relative">
                     <span
@@ -375,6 +379,21 @@ export default function Services() {
                     <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover/link:translate-x-0.5" />
                   </span>
                 </a>
+
+                </div>
+
+                {service.showcase && service.image && (
+                  <div className="relative overflow-hidden rounded-xl bg-ink-900 shadow-[0_18px_40px_rgba(2,44,34,0.25)] ring-1 ring-brand-300/40">
+                    <img
+                      src={service.image}
+                      alt="Boardroom with video-conferencing display, camera bar, speakerphone and laptops on the table"
+                      loading="lazy"
+                      className="aspect-[16/10] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                    />
+                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink-900/30 via-transparent to-transparent" />
+                  </div>
+                )}
+                </div>
 
                 {/* Bottom progress line */}
                 <div className="absolute bottom-0 left-7 right-7 h-px overflow-hidden bg-ink-100">
