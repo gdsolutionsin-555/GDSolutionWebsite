@@ -118,16 +118,57 @@ const FEATURES = ['IT Infrastructure & Services', 'AI Automation Ready', 'Audio-
 
 const AUTOPLAY_MS = 6000;
 
+const ROTATING_HEADLINES = [
+  'Grow Your Business.',
+  'Work Smarter.',
+  'Automate Processes.',
+  'Connect Everything.',
+  'Scale with Confidence.',
+];
+
 export default function Hero() {
   const n = SLIDES.length;
   const [current, setCurrent] = useState(0);
   // Only mount a picture once it is current or next, so the page doesn't download all 12 at once.
   const [mounted, setMounted] = useState<Set<number>>(() => new Set([0, 1]));
+  const [headlineIndex, setHeadlineIndex] = useState(0);
+  const [typedHeadline, setTypedHeadline] = useState('');
+  const [isDeleting, setIsDeleting] = useState(false);
 
   const reducedMotion =
     typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const goTo = useCallback((i: number) => setCurrent(((i % n) + n) % n), [n]);
+
+  // Typewriter headline: type, pause, erase, then move to the next phrase.
+  useEffect(() => {
+    if (reducedMotion) {
+      setTypedHeadline(ROTATING_HEADLINES[0]);
+      return;
+    }
+
+    const phrase = ROTATING_HEADLINES[headlineIndex];
+    const isComplete = typedHeadline === phrase;
+    const isEmpty = typedHeadline.length === 0;
+
+    const delay = isDeleting ? 38 : isComplete ? 1500 : 78;
+
+    const timer = window.setTimeout(() => {
+      if (isDeleting) {
+        setTypedHeadline((value) => value.slice(0, -1));
+        if (typedHeadline.length <= 1) {
+          setIsDeleting(false);
+          setHeadlineIndex((index) => (index + 1) % ROTATING_HEADLINES.length);
+        }
+      } else if (!isComplete) {
+        setTypedHeadline(phrase.slice(0, typedHeadline.length + 1));
+      } else {
+        setIsDeleting(true);
+      }
+    }, isEmpty && !isDeleting ? 180 : delay);
+
+    return () => window.clearTimeout(timer);
+  }, [headlineIndex, typedHeadline, isDeleting, reducedMotion]);
 
   useEffect(() => {
     setMounted((prev) => {
@@ -188,18 +229,20 @@ export default function Hero() {
 
           <h1 className="reveal mt-6 text-4xl font-extrabold leading-[1.08] tracking-tight text-white [text-shadow:0_2px_16px_rgba(0,0,0,0.45)] sm:text-5xl lg:text-6xl xl:text-[4rem]">
             IT, AI &amp; Communication Solutions That{' '}
-            <span className="relative whitespace-nowrap text-brand-400">
-              Grow Businesses
+            <span className="relative inline-block min-w-[10ch] whitespace-nowrap text-brand-400">
+              <span aria-hidden="true">{typedHeadline}</span>
+              <span className="ml-0.5 inline-block h-[0.9em] w-[2px] translate-y-1 bg-brand-400 motion-safe:animate-pulse" aria-hidden="true" />
+              <span className="sr-only">Grow Your Business.</span>
               <svg
                 className="absolute -bottom-2 left-0 w-full text-brand-500"
                 viewBox="0 0 300 12"
                 fill="none"
                 preserveAspectRatio="none"
+                aria-hidden="true"
               >
                 <path d="M2 9C60 3 140 3 298 7" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
               </svg>
             </span>
-            .
           </h1>
 
           <p className="reveal mt-6 max-w-xl text-lg leading-relaxed text-white/90 [text-shadow:0_1px_10px_rgba(0,0,0,0.5)]">
