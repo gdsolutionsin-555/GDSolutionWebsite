@@ -8,7 +8,7 @@ import {
   Code,
   Headset,
   LifeBuoy,
-  Play,
+  MessageCircle,
   Server,
   Sparkles,
 } from 'lucide-react';
@@ -118,57 +118,62 @@ const FEATURES = ['IT Infrastructure & Services', 'AI Automation Ready', 'Audio-
 
 const AUTOPLAY_MS = 6000;
 
-const ROTATING_HEADLINES = [
-  'Grow Your Business.',
-  'Work Smarter.',
-  'Automate Processes.',
-  'Connect Everything.',
-  'Scale with Confidence.',
+/** Words typed after "Powering Your Business With", in GD Solutions' priority order. */
+const TYPED_WORDS = [
+  'IT Infrastructure',
+  'IT Services',
+  'AI Automation',
+  'Audio-Video Solutions',
+  'Website Design & SEO',
 ];
+const TYPE_MS = 75; // delay between typed letters
+const DELETE_MS = 40; // delay between deleted letters
+const HOLD_MS = 1800; // how long a finished word stays on screen
+const GAP_MS = 300; // pause on the empty line before the next word
+
+function useTypewriter(words: string[], reduced: boolean) {
+  const [wordIndex, setWordIndex] = useState(0);
+  const [text, setText] = useState('');
+  const [deleting, setDeleting] = useState(false);
+
+  useEffect(() => {
+    // Reduced motion: no typing, just swap the word every few seconds.
+    if (reduced) {
+      setText(words[wordIndex]);
+      const t = setTimeout(() => setWordIndex((i) => (i + 1) % words.length), 2800);
+      return () => clearTimeout(t);
+    }
+
+    const word = words[wordIndex];
+    const finished = !deleting && text === word;
+    const empty = deleting && text === '';
+    const delay = finished ? HOLD_MS : empty ? GAP_MS : deleting ? DELETE_MS : TYPE_MS;
+
+    const t = setTimeout(() => {
+      if (finished) setDeleting(true);
+      else if (empty) {
+        setDeleting(false);
+        setWordIndex((i) => (i + 1) % words.length);
+      } else setText(deleting ? word.slice(0, text.length - 1) : word.slice(0, text.length + 1));
+    }, delay);
+    return () => clearTimeout(t);
+  }, [text, deleting, wordIndex, words, reduced]);
+
+  return text;
+}
 
 export default function Hero() {
   const n = SLIDES.length;
   const [current, setCurrent] = useState(0);
   // Only mount a picture once it is current or next, so the page doesn't download all 12 at once.
   const [mounted, setMounted] = useState<Set<number>>(() => new Set([0, 1]));
-  const [headlineIndex, setHeadlineIndex] = useState(0);
-  const [typedHeadline, setTypedHeadline] = useState('');
-  const [isDeleting, setIsDeleting] = useState(false);
 
   const reducedMotion =
     typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  const typed = useTypewriter(TYPED_WORDS, reducedMotion);
+
   const goTo = useCallback((i: number) => setCurrent(((i % n) + n) % n), [n]);
-
-  // Typewriter headline: type, pause, erase, then move to the next phrase.
-  useEffect(() => {
-    if (reducedMotion) {
-      setTypedHeadline(ROTATING_HEADLINES[0]);
-      return;
-    }
-
-    const phrase = ROTATING_HEADLINES[headlineIndex];
-    const isComplete = typedHeadline === phrase;
-    const isEmpty = typedHeadline.length === 0;
-
-    const delay = isDeleting ? 38 : isComplete ? 1500 : 78;
-
-    const timer = window.setTimeout(() => {
-      if (isDeleting) {
-        setTypedHeadline((value) => value.slice(0, -1));
-        if (typedHeadline.length <= 1) {
-          setIsDeleting(false);
-          setHeadlineIndex((index) => (index + 1) % ROTATING_HEADLINES.length);
-        }
-      } else if (!isComplete) {
-        setTypedHeadline(phrase.slice(0, typedHeadline.length + 1));
-      } else {
-        setIsDeleting(true);
-      }
-    }, isEmpty && !isDeleting ? 180 : delay);
-
-    return () => window.clearTimeout(timer);
-  }, [headlineIndex, typedHeadline, isDeleting, reducedMotion]);
 
   useEffect(() => {
     setMounted((prev) => {
@@ -196,6 +201,11 @@ export default function Hero() {
       aria-label="GD Solutions services"
       className="relative flex min-h-[100svh] flex-col justify-center overflow-hidden bg-ink-950 pt-36 pb-40 sm:pb-36 lg:pt-40"
     >
+      <style>{`
+        @keyframes heroCursor { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+        .hero-cursor { animation: heroCursor 0.9s steps(1) infinite; }
+        @media (prefers-reduced-motion: reduce) { .hero-cursor { animation: none; } }
+      `}</style>
       {/* Full-page background pictures (crossfade) */}
       <div className="pointer-events-none absolute inset-0" aria-hidden="true">
         {SLIDES.map((s, i) =>
@@ -227,21 +237,16 @@ export default function Hero() {
             IT, AI &amp; Digital Solutions for Indian Businesses
           </div>
 
-          <h1 className="reveal mt-6 text-4xl font-extrabold leading-[1.08] tracking-tight text-white [text-shadow:0_2px_16px_rgba(0,0,0,0.45)] sm:text-5xl lg:text-6xl xl:text-[4rem]">
-            IT, AI &amp; Communication Solutions That{' '}
-            <span className="relative inline-block min-w-[10ch] whitespace-nowrap text-brand-400">
-              <span aria-hidden="true">{typedHeadline}</span>
-              <span className="ml-0.5 inline-block h-[0.9em] w-[2px] translate-y-1 bg-brand-400 motion-safe:animate-pulse" aria-hidden="true" />
-              <span className="sr-only">Grow Your Business.</span>
-              <svg
-                className="absolute -bottom-2 left-0 w-full text-brand-500"
-                viewBox="0 0 300 12"
-                fill="none"
-                preserveAspectRatio="none"
-                aria-hidden="true"
-              >
-                <path d="M2 9C60 3 140 3 298 7" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
-              </svg>
+          <h1
+            aria-label="Powering your business with IT infrastructure, IT services, AI automation, audio-video solutions, website design and SEO"
+            className="reveal mt-6 text-4xl font-extrabold leading-[1.08] tracking-tight text-white [text-shadow:0_2px_16px_rgba(0,0,0,0.45)] sm:text-5xl lg:text-6xl xl:text-[4rem]"
+          >
+            <span aria-hidden="true">
+              Powering Your Business With
+              <span className="mt-1 block min-h-[2.2em] text-brand-400 sm:min-h-[1.15em]">
+                {typed}
+                <span className="hero-cursor ml-1 inline-block h-[0.85em] w-[3px] translate-y-[0.08em] rounded-sm bg-brand-400" />
+              </span>
             </span>
           </h1>
 
@@ -255,9 +260,14 @@ export default function Hero() {
               Get a Free Consultation
               <ArrowRight className="h-4 w-4" />
             </a>
-            <a href="#portfolio" className="btn-ghost-light">
-              <Play className="h-3.5 w-3.5" />
-              View Our Work
+            <a
+              href="https://wa.me/918282899565?text=Hi%20GD%20Solutions%2C%20I%27d%20like%20to%20talk%20to%20an%20expert."
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-ghost-light"
+            >
+              <MessageCircle className="h-4 w-4" />
+              Talk to an Expert
             </a>
           </div>
 

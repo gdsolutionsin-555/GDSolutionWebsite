@@ -46,11 +46,11 @@ Contact:
 8. SEO and Digital Marketing: strategies to improve visibility, traffic and online presence.
 9. Training & Upskilling: hands-on practical courses in basic AI tools, cybersecurity fundamentals and OSINT (Open Source Intelligence) techniques, for teams and security personnel.
 
-# FLAGSHIP SOFTWARE
+# FLAGSHIP SOFTWARE (GD Solutions' own products, shown in the Portfolio section of the website)
 - "Lucky" AI Voice Assistant: 24/7 multilingual voice agent (English, Hindi, Bengali). Automated call handling, lead intake, instant appointment scheduling, call routing. Answers incoming calls and captures lead info automatically.
-- Attendance Module: real-time staff attendance, shifts and leave approvals. Live portal: https://attendancemodule.vercel.app/
-- Ticketing Portal: structured support request management, priority tagging, ticket status tracking. Live portal: https://ticketportal-xi.vercel.app/
-- Asset Management Portal: tracks hardware, IT assets and equipment from procurement to retirement. Live portal: https://asset-inventory-gamma.vercel.app/
+- Attendance Module: real-time staff attendance, shifts and leave approvals. Captures check-in and check-out time stamps together with their location (the employee gives consent at first login), plus break time (one break per day; the day's attendance is captured at check-out). Admins get a dashboard and can download reports. Live portal: https://attendancemodule.vercel.app/
+- Support Hub (Ticketing Portal): multi-tenant support ticketing with structured request management, priority tagging and ticket status tracking. The platform admin onboards companies and invites company admins but cannot see ticket details (only counts); each company's tickets are private to that company. Customers raise and follow tickets, and support executives work on and close them. Live portal: https://ticketportal-xi.vercel.app/
+- Asset Hub (Asset Management Portal): multi-tenant inventory tool that tracks hardware, IT assets and equipment from procurement to retirement. The platform admin invites company admins, who onboard their own teams; each company's assets and audit logs are private to that company. Live portal: https://asset-inventory-gamma.vercel.app/
 
 # DELIVERY PROCESS (6 steps)
 1 Discover (business model, audience, goals) → 2 Plan (sitemap, user flow, content) → 3 Design (UI/UX) → 4 Build (clean, responsive, fast, scalable code) → 5 Launch (testing, optimization, deployment) → 6 Support (maintenance, security updates, upgrades).

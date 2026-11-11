@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { ArrowLeft, ArrowRight, CheckCircle2, X, ZoomIn } from 'lucide-react';
+import { ArrowLeft, ArrowRight, CheckCircle2, X, ZoomIn, ExternalLink, ArrowUpRight } from 'lucide-react';
 
 type CaseStudy = {
   image: string;
@@ -140,6 +140,77 @@ const CASES: CaseStudy[] = [
   },
 ];
 
+type Product = {
+  image: string;
+  alt: string;
+  name: string;
+  kind: string;
+  summary: string;
+  points: string[];
+  /** Live demo / portal. Leave empty to show a "Request a demo" button instead. */
+  href: string;
+};
+
+/** GD Solutions' flagship software products. */
+const PRODUCTS: Product[] = [
+  {
+    image: '/case-studies/lucky-voice-assistant.webp',
+    alt: 'Infographic explaining Lucky, the multilingual AI voice assistant by GD Solutions',
+    name: 'Lucky',
+    kind: 'AI Voice Assistant',
+    summary:
+      'A 24/7 multilingual voice agent that answers calls, captures leads, books appointments and routes calls, in English, Hindi and Bengali.',
+    points: [
+      'Automated call handling and call routing',
+      'Lead intake and instant appointment scheduling',
+      'Speaks English, Hindi and Bengali',
+    ],
+    href: '',
+  },
+  {
+    image: '/products/attendance-module.webp',
+    alt: 'Attendance Module admin dashboard showing present, absent and on-leave counts',
+    name: 'Attendance Module',
+    kind: 'Workforce Management',
+    summary:
+      'Real-time attendance, work shifts and leave approvals, with check-in and check-out time stamps and location.',
+    points: [
+      'Check-in and check-out time with location, after employee consent',
+      'Break tracking, with the day captured at check-out',
+      'Admin dashboard with downloadable reports',
+    ],
+    href: 'https://attendancemodule.vercel.app/',
+  },
+  {
+    image: '/products/support-hub.webp',
+    alt: 'Support Hub customer dashboard listing tickets with priority and status',
+    name: 'Support Hub',
+    kind: 'Ticketing Portal',
+    summary:
+      'A multi-tenant ticketing platform where customers raise issues and support teams track and resolve them.',
+    points: [
+      'Separate views for platform admins, company admins, support agents and customers',
+      'Priority tagging and ticket status tracking',
+      "Each company's tickets stay private to that company",
+    ],
+    href: 'https://ticketportal-xi.vercel.app/',
+  },
+  {
+    image: '/products/asset-hub.webp',
+    alt: 'Asset Hub platform admin screen for managing companies',
+    name: 'Asset Hub',
+    kind: 'Asset Management Portal',
+    summary:
+      'Inventory management for company hardware, IT assets and equipment, from procurement to retirement.',
+    points: [
+      'Tracks assets across their full lifecycle',
+      'Company admins onboard their own teams',
+      "Each company's assets and audit logs stay private",
+    ],
+    href: 'https://asset-inventory-gamma.vercel.app/',
+  },
+];
+
 const AUTOPLAY_MS = 4500; // auto-scroll every 4.5 seconds
 const SLIDE_MS = 700;
 
@@ -165,7 +236,7 @@ export default function Portfolio() {
   const [index, setIndex] = useState(0);
   const [animate, setAnimate] = useState(true);
   const [paused, setPaused] = useState(false);
-  const [zoomed, setZoomed] = useState<CaseStudy | null>(null);
+  const [zoomed, setZoomed] = useState<{ image: string; alt: string; title: string } | null>(null);
   const snapping = useRef(false);
 
   const reducedMotion =
@@ -253,14 +324,85 @@ export default function Portfolio() {
               Selected Work
             </h2>
             <p className="mt-4 text-lg text-ink-500">
-              A glimpse of the websites, AI tools and automations we've built for businesses, and what
-              we delivered in each.
+              Our flagship products, plus a look at the websites, AI tools and automations we've built
+              for businesses.
             </p>
           </div>
         </div>
 
+        {/* Flagship products */}
+        <div className="mt-14">
+          <div className="reveal flex flex-wrap items-center gap-3">
+            <span className="rounded-full bg-brand-600 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-white">
+              Flagship
+            </span>
+            <h3 className="text-2xl font-extrabold tracking-tight text-ink-900 sm:text-3xl">Our Products</h3>
+          </div>
+          <div className="mt-8 grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
+            {PRODUCTS.map((p) => (
+              <article
+                key={p.name}
+                className="flex flex-col overflow-hidden rounded-3xl border border-ink-100 bg-white shadow-xl shadow-ink-900/5 transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-brand-900/10"
+              >
+                <button
+                  type="button"
+                  onClick={() => setZoomed({ image: p.image, alt: p.alt, title: `${p.name}: ${p.kind}` })}
+                  aria-label={`View ${p.name} larger`}
+                  className="group/img relative block aspect-[16/9] w-full cursor-zoom-in overflow-hidden bg-ink-50"
+                >
+                  <img
+                    src={p.image}
+                    alt={p.alt}
+                    loading="lazy"
+                    className="h-full w-full object-cover object-top transition-transform duration-700 group-hover/img:scale-105"
+                  />
+                  <span className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full bg-ink-900/70 text-white opacity-0 backdrop-blur-sm transition-opacity duration-300 group-hover/img:opacity-100">
+                    <ZoomIn className="h-4 w-4" />
+                  </span>
+                </button>
+
+                <div className="flex flex-1 flex-col p-6">
+                  <p className="text-[11px] font-bold uppercase tracking-wider text-brand-600">{p.kind}</p>
+                  <h4 className="mt-1 text-xl font-extrabold tracking-tight text-ink-900">{p.name}</h4>
+                  <p className="mt-3 text-sm leading-6 text-ink-500">{p.summary}</p>
+                  <ul className="mt-4 flex-1 space-y-2.5">
+                    {p.points.map((pt) => (
+                      <li key={pt} className="flex items-start gap-2.5 text-sm leading-snug text-ink-700">
+                        <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-brand-600" />
+                        {pt}
+                      </li>
+                    ))}
+                  </ul>
+                  {p.href ? (
+                    <a
+                      href={p.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-6 inline-flex items-center gap-1.5 text-sm font-bold text-brand-600 transition-colors hover:text-brand-700"
+                    >
+                      View live demo <ExternalLink className="h-4 w-4" />
+                    </a>
+                  ) : (
+                    <a
+                      href="#contact"
+                      className="mt-6 inline-flex items-center gap-1.5 text-sm font-bold text-brand-600 transition-colors hover:text-brand-700"
+                    >
+                      Request a demo <ArrowUpRight className="h-4 w-4" />
+                    </a>
+                  )}
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+
+        {/* Case studies */}
+        <h3 className="reveal mt-20 text-2xl font-extrabold tracking-tight text-ink-900 sm:text-3xl">
+          Case Studies
+        </h3>
+
         <div
-          className="reveal relative mt-14"
+          className="reveal relative mt-8"
           onPointerEnter={(e) => e.pointerType === 'mouse' && setPaused(true)}
           onPointerLeave={() => setPaused(false)}
           onFocus={(e) => e.target.matches(':focus-visible') && setPaused(true)}
