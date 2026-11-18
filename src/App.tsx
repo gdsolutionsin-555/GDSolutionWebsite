@@ -13,6 +13,7 @@ import FAQ from '@/components/FAQ';
 import CTA from '@/components/CTA';
 import Footer from '@/components/Footer';
 import Chatbot from '@/components/Chatbot';
+import SocialSidebar from '@/components/SocialSidebar';
 
 
 function WhatsAppLogo({ className = 'h-7 w-7' }: { className?: string }) {
@@ -68,6 +69,7 @@ function MainSite() {
         <CTA />
       </main>
       <Footer />
+      <SocialSidebar />
       <FloatingWhatsApp />
       <Chatbot />
     </>
