@@ -70,7 +70,6 @@ export default function Chatbot() {
   const [messages, setMessages] = useState<Msg[]>([GREETING]);
   const [input, setInput] = useState('');
   const [loading, setLoading] = useState(false);
-  const [showTeaser, setShowTeaser] = useState(false);
   const endRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
 
@@ -81,12 +80,6 @@ export default function Chatbot() {
   useEffect(() => {
     if (open) inputRef.current?.focus();
   }, [open]);
-
-  // Show the animated "Ask Lucky" label shortly after the page loads.
-  useEffect(() => {
-    const t = setTimeout(() => setShowTeaser(true), 1500);
-    return () => clearTimeout(t);
-  }, []);
 
   async function send(text: string) {
     const content = text.trim();
@@ -128,15 +121,6 @@ export default function Chatbot() {
       {/* Launcher (sits above the WhatsApp button) */}
       {!open && (
         <div className="fixed bottom-[5.75rem] right-5 z-[100] flex flex-col items-end gap-2 sm:bottom-[6.75rem] sm:right-7">
-          {showTeaser && (
-            <button
-              onClick={() => setOpen(true)}
-              aria-label="Ask Lucky, open the chat"
-              className="ask-lucky-pill rounded-full bg-white px-5 py-2 animate-fade-in"
-            >
-              <span className="ask-lucky-text text-lg font-extrabold tracking-wide">Ask Lucky</span>
-            </button>
-          )}
           <button
             onClick={() => setOpen(true)}
             aria-label="Open chat with Lucky, GD Solutions AI assistant"
@@ -148,6 +132,15 @@ export default function Chatbot() {
               <RobotAvatar size={66} />
             </span>
             <span className="absolute right-1 top-1 h-3.5 w-3.5 rounded-full border-2 border-white bg-brand-400" />
+
+            {/* Label shown only on hover / keyboard focus */}
+            <span
+              role="tooltip"
+              className="pointer-events-none absolute right-full top-1/2 mr-1 -translate-y-1/2 translate-x-1 whitespace-nowrap rounded-lg bg-ink-900 px-3 py-2 text-xs font-semibold text-white opacity-0 shadow-lg transition-all duration-200 group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100"
+            >
+              Chat with Lucky
+              <span className="absolute left-full top-1/2 -translate-y-1/2 border-4 border-transparent border-l-ink-900" aria-hidden="true" />
+            </span>
           </button>
         </div>
       )}
