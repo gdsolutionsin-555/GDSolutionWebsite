@@ -279,7 +279,9 @@ export default function Services() {
                 ref={(el) => {
                   wrapRefs.current[i] = el;
                 }}
-                className="mb-6 lg:sticky lg:mb-8"
+                // On desktop each card pins, with empty scroll distance after it, so the next card stays
+                // out of sight until the visitor keeps scrolling. (The last card needs no extra space.)
+                className={`mb-6 lg:sticky ${i < SERVICES.length - 1 ? 'lg:mb-[60vh]' : 'lg:mb-8'}`}
                 style={{ top: `${STICKY_TOP}px`, zIndex: i + 1 }}
               >
                 <article
